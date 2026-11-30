@@ -1,0 +1,23 @@
+﻿Actividad No. 5 - AppBird
+
+Estudiante:
+Elmer Leonel De La Cruz Fuentes
+
+Carné:
+25001787
+
+Autor:
+Elmer Fuentes
+
+Universidad Galileo
+
+Curso:
+Introducción al desarrollo de aplicaciones móviles
+
+Framework:
+React + Vite
+
+Servicio:
+Xeno-canto API v3 y Wikimedia Commons (fotografías por especie)
+
+La clave se configura localmente mediante .env. Por seguridad, ese archivo no forma parte de esta entrega. Cada usuario debe usar su propia API key.
