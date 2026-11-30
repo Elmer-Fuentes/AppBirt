@@ -1,73 +1,51 @@
-﻿# Contenido para el PDF — Actividad No. 5: AppBird
-
-## Portada
+# Actividad No. 5 · AppBird
 
 **Universidad Galileo**  
-**Actividad No. 5 · AppBird**  
+**Curso:** Introducción al desarrollo de aplicaciones móviles  
 **Estudiante:** Elmer Leonel De La Cruz Fuentes  
-**Carné:** 25001787  
-**Curso:** Introducción al desarrollo de aplicaciones móviles
+**Carné:** 25001787
 
-## Introducción
+## Introducción y objetivo
 
-Las aplicaciones web móviles permiten consultar información desde el navegador del teléfono sin instalar una aplicación desde una tienda. Una interfaz adaptable facilita el acceso en distintos tamaños de pantalla, y las mejoras pueden publicarse para todos los usuarios desde una misma versión. Esta modalidad también depende de una conexión a Internet para obtener información actualizada.
-
-## Objetivo
-
-Desarrollar una aplicación web móvil que permita consultar registros reales de aves de Guatemala mediante un servicio REST.
+AppBird es una aplicación web adaptable para consultar grabaciones de aves registradas en Guatemala. El proyecto conecta datos reales de un servicio REST con una interfaz móvil y controles de audio del navegador.
 
 ## Desarrollo
 
-La interfaz se construyó con React, usando componentes para separar la cabecera, las vistas, los estados de carga y las tarjetas de aves. Vite proporciona el entorno de desarrollo y la compilación. Una capa de servicio realiza la petición HTTP con Fetch, recibe la respuesta JSON y entrega las grabaciones a la interfaz. El CSS parte de pantallas pequeñas y se adapta progresivamente a tabletas y escritorio.
+La aplicación se implementó con React y Vite. Los componentes separan la navegación, la pantalla de inicio, los estados de consulta y las tarjetas de registros. La interfaz usa CSS responsive: en teléfono presenta una columna, en tableta dos y, en pantallas amplias, distribuye las tarjetas en tres o cuatro columnas. El contenedor se expande con el ancho disponible sin perder márgenes en pantallas pequeñas.
 
-## Servicio REST
+Al solicitar registros, la aplicación consulta Xeno-canto y muestra inicialmente diez resultados; el botón «Ver más» añade registros. Las tarjetas presentan nombre común y científico, familia, ubicación, grabador, fecha y tipo, cuando el dato está disponible. Si existe una grabación compatible se ofrece un reproductor de audio HTML5 con controles manuales.
 
-La guía inicial de la actividad proponía Xeno-canto API v2. De acuerdo con el contexto explicado en clase, esta implementación utiliza API v3, que requiere una API key. La consulta combina `cnt:guatemala` y `grp:birds`, para mostrar grabaciones de aves registradas en Guatemala. La clave se configura localmente mediante `VITE_XENO_CANTO_API_KEY`; no debe escribirse en el informe ni compartirse. La configuración del servidor Vite la envía mediante un proxy local para evitar el bloqueo CORS del navegador y no incorporar la clave en el código cliente. El proxy también sirve los archivos de audio originales que proporciona Xeno-canto.
+## API y configuración
 
-## Pantalla inicial
+La aplicación usa Xeno-canto API v3 con la consulta `cnt:guatemala grp:birds`. La API key se mantiene fuera del código cliente y de los archivos de entrega. En desarrollo local se configura en `.env` como `VITE_XENO_CANTO_API_KEY`; en Vercel la función de servidor lee `XENO_CANTO_API_KEY` desde la configuración privada del proyecto.
 
-La pantalla de inicio presenta el nombre AppBird, el propósito de la aplicación, los datos del estudiante y un botón amplio para cargar los registros.
+Las rutas del servidor consultan Xeno-canto, transmiten audio con soporte para solicitudes parciales y buscan fotografías en Wikimedia Commons. La aplicación solicita imágenes por especie y, cuando encuentra coincidencia, muestra el crédito, la licencia disponible y el vínculo a la ficha de origen. Las fotografías dependen de la disponibilidad de resultados de Commons.
 
-## Listado
+## Diseño adaptable y capturas
 
-Los resultados se presentan en tarjetas con nombre común, nombre científico, familia, ubicación, país, responsable de la grabación, fecha y tipo de vocalización cuando esos datos están disponibles. Cada tarjeta también busca una foto por nombre de especie en Wikimedia Commons. Solo se muestra cuando el título del archivo coincide con el nombre común o científico; se presenta autor, licencia y enlace al origen. La lista inicia con diez resultados y el botón «Ver más» revela grupos adicionales.
+La cuadrícula cambia según el espacio disponible: una columna en teléfonos, dos en tabletas, tres en escritorio y cuatro en pantallas extra anchas. Las capturas adjuntas se tomaron de la aplicación en ejecución y documentan las vistas móvil, tableta, escritorio, listado y audio. Se incluyen las capturas existentes en `capturas/`; cada una representa el estado real observado en el momento de su toma.
 
-## Audio
+## Verificación
 
-Cuando la respuesta incluye una URL de audio HTTP válida, se muestra el control nativo del navegador. El usuario decide cuándo reproducir o pausar y puede ajustar el volumen. No se inicia audio automáticamente; si la URL no está disponible, la tarjeta lo indica.
+- `npm run build`: completó correctamente después de los cambios de diseño.
+- El estado anterior del proyecto documenta la consulta real a Xeno-canto con HTTP 200, la respuesta con registros, la carga de metadatos de audio y la comprobación de anchos móviles y de escritorio sin desbordamiento horizontal.
+- Las funciones de Vercel se añadieron para producción; su despliegue no se considera verificado hasta configurar la variable secreta y publicar el proyecto.
+- La reproducción audible del audio no se certifica en este informe. Los reproductores son controlados manualmente por el usuario.
 
-## Diseño responsive
+## Reflexión
 
-El diseño organiza el contenido en una columna en teléfonos, conserva controles táctiles amplios y permite que los textos largos se ajusten. En pantallas más anchas centra el contenido, limita su ancho y distribuye las tarjetas en dos columnas. Las reglas responsive permiten adaptarse desde 320 px.
-
-## Pruebas
-
-Pruebas realizadas en el entorno de desarrollo:
-
-- Carga exitosa con una API key válida: completada; el servicio respondió HTTP 200 y devolvió registros.
-- Error de red y reintento: la interfaz muestra un mensaje y permite reintentar.
-- Ausencia de API key y reintento: probados en Chrome; aparece el mensaje «No se ha configurado la API key de Xeno-canto.» y el botón vuelve a consultar.
-- Respuesta sin registros: interfaz preparada para informar que no se encontraron registros.
-- Diseño móvil y distintos anchos: validado en navegador en 320, 375, 390, 768 y 1024 px sin desbordamiento horizontal.
-- Audio: el proxy local entregó una respuesta MP3 válida y Chrome cargó metadatos de una grabación. El control permanece manual; no se reproduce automáticamente.
-- Imágenes: búsqueda probada con dos especies reales; Commons devolvió fotografías y créditos/licencias coincidentes.
-
-## Opinión y reflexión personal
-
-Al realizar esta actividad comprendí que una aplicación web puede ofrecer una experiencia cómoda en el teléfono sin requerir instalación. También aprendí que conectar la interfaz con un servicio externo permite trabajar con información que se actualiza fuera del proyecto. La adaptación del contenido a diferentes anchos exige prestar atención a la lectura y al tamaño de los controles. Como limitación, la consulta necesita Internet y credenciales válidas; además, la disponibilidad y licencia de cada grabación dependen de los datos publicados por sus colaboradores.
+La actividad permitió practicar el consumo de una API REST, el procesamiento de JSON y la separación entre interfaz y servicios. También mostró la importancia de adaptar la distribución y legibilidad a diferentes pantallas, proteger credenciales y conservar la atribución de recursos externos. La consulta depende de Internet, de una clave válida para Xeno-canto y de la disponibilidad de los servicios de terceros.
 
 ## Conclusión
 
-AppBird integra consumo de un servicio REST, lectura de datos JSON y presentación de registros reales en una interfaz adaptable. La actividad permitió practicar la separación del servicio respecto de los componentes, el manejo de estados y errores, el diseño móvil y el uso de controles de audio del navegador.
+AppBird reúne registros de aves de Guatemala en una interfaz React adaptable, con fotografías atribuidas cuando están disponibles y reproductores para grabaciones que ofrecen audio. El proyecto queda preparado con rutas de servidor para alojar la aplicación y sus consultas en Vercel. La puesta en producción queda condicionada a configurar la variable secreta de Xeno-canto y completar el despliegue.
 
 ## Referencias
 
-- Xeno-canto. API. https://xeno-canto.org/explore/api
-- React. https://react.dev/
-- Vite. https://vite.dev/
-- Material del curso Introducción al desarrollo de aplicaciones móviles, Universidad Galileo.
-
-## Capturas incluidas
-
-Las imágenes de `entrega/capturas/` se tomaron durante la ejecución real de la aplicación: pantalla inicial, listado de aves, reproductores de audio, vista tablet y vista escritorio. No se usaron imágenes generadas o simuladas.
-
+- Xeno-canto, API: https://xeno-canto.org/explore/api
+- Wikimedia Commons, API: https://commons.wikimedia.org/wiki/API:Main_page
+- React: https://react.dev/
+- Vite: https://vite.dev/
+- Vercel, configuración del proyecto: https://vercel.com/docs/project-configuration/vercel-json
+- Vercel, variables de entorno: https://vercel.com/docs/environment-variables
+- Material de clase, Introducción al desarrollo de aplicaciones móviles, Universidad Galileo.

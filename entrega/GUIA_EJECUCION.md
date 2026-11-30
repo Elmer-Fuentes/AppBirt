@@ -1,39 +1,34 @@
-﻿# Guía de ejecución · AppBird
+# Guía de ejecución · AppBird
 
-1. Instala Node.js (versión LTS) desde [nodejs.org](https://nodejs.org/).
-2. Descomprime `AppBird_25001787.zip`.
-3. Abre la carpeta `AppBird_25001787` en Visual Studio Code.
-4. Abre una terminal integrada desde **Terminal > Nueva terminal**.
-5. Instala las dependencias:
+## Desarrollo local
 
-   ```bash
-   npm install
-   ```
-
-6. Crea un archivo llamado `.env` en la raíz del proyecto (al mismo nivel que `package.json`). Puedes copiar `.env.example`.
-7. Solicita/consulta tu API key de Xeno-canto y agrega esta línea, sustituyendo el valor de ejemplo por tu clave:
+1. Instala Node.js LTS y abre la carpeta del proyecto en Visual Studio Code.
+2. Instala las dependencias con `npm install`.
+3. Crea `.env` en la raíz (puedes partir de `.env.example`) y configura tu propia clave:
 
    ```env
-   VITE_XENO_CANTO_API_KEY=SU_API_KEY
+   VITE_XENO_CANTO_API_KEY=TU_API_KEY
    ```
 
-   No compartas ese archivo. Reinicia Vite si cambias la variable mientras el servidor está activo.
-8. Inicia la aplicación:
+4. Inicia la app con `npm run dev` y abre la URL que indique Vite, normalmente `http://localhost:5173/`.
+5. Selecciona **Cargar aves** para consultar la API. La aplicación necesita Internet y una API key válida.
+6. Ejecuta `npm run build` para generar `dist/`. Para previsualizar esa compilación localmente usa `npm run preview`; el servidor de vista previa conserva los proxies de desarrollo de Vite.
 
-   ```bash
-   npm run dev
-   ```
+No compartas `.env`: está excluido del repositorio y de la entrega. Para otro equipo, cada usuario debe configurar su propia API key local.
 
-9. Abre la URL indicada por Vite, normalmente `http://localhost:5173/`.
-10. Pulsa **Cargar aves** para consultar los registros.
-11. Comprueba que aparezcan las tarjetas, las fotografías con sus créditos cuando se encuentra una coincidencia, y los reproductores en registros con audio. La aplicación requiere Internet; la consulta a Xeno-canto requiere una API key válida.
-12. La aplicación usa un proxy local de Vite para enviar la clave a Xeno-canto sin exponerla en el navegador ni tener problemas de CORS. Para usar la compilación, ejecuta `npm run preview`; abrir `dist/` directamente como archivos no inicia el proxy.
-13. Para compilar la aplicación ejecuta:
+## Despliegue en Vercel
 
-   ```bash
-   npm run build
-   ```
+El proyecto incluye `vercel.json` y funciones Node.js bajo `api/` para las rutas `/api/xeno-canto`, `/api/xeno-canto-audio` y `/api/bird-image`. El directorio `dist/` se publica como contenido estático.
 
-14. La versión compilada queda en `dist/`.
+1. Importa el repositorio en Vercel o ejecuta `vercel` desde la carpeta del proyecto y enlázalo a tu cuenta.
+2. En **Settings → Environment Variables**, crea `XENO_CANTO_API_KEY` con la clave de Xeno-canto para **Production** (y también Preview si usarás previews). No uses el prefijo `VITE_` en producción.
+3. Guarda la variable y vuelve a desplegar para que las funciones reciban la configuración.
+4. Abre la URL de producción y comprueba que carga la app, que la consulta de aves responde y que las tarjetas muestran los controles de audio e imágenes cuando están disponibles.
 
-La API key ya está configurada en el entorno de desarrollo usado para preparar esta entrega. Para ejecutar el proyecto en otro equipo, cada usuario debe obtener su propia clave y colocarla localmente en `.env`; ese archivo no se incluye en el ZIP.
+La API key se configura directamente en el panel seguro de Vercel; no se añade a archivos del proyecto ni a Git. El despliegue requiere autenticar Vercel y otorgar acceso al repositorio.
+
+## Contenido de la entrega
+
+- `entrega/INFORME_APPBIRD_25001787.pdf`: informe con capturas reales.
+- `entrega/CONTENIDO_PDF.md`: texto fuente del informe.
+- `entrega/capturas/`: capturas de las vistas móvil, tableta, escritorio, listado y reproductor.

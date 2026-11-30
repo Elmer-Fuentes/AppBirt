@@ -1,23 +1,13 @@
-﻿Actividad No. 5 - AppBird
+Actividad No. 5 - AppBird
 
-Estudiante:
-Elmer Leonel De La Cruz Fuentes
-
-Carné:
-25001787
-
-Autor:
-Elmer Fuentes
-
+Estudiante: Elmer Leonel De La Cruz Fuentes
+Carné: 25001787
+Autor: Elmer Fuentes
 Universidad Galileo
+Curso: Introducción al desarrollo de aplicaciones móviles
 
-Curso:
-Introducción al desarrollo de aplicaciones móviles
+Framework: React + Vite
+Servicios: Xeno-canto API v3 y Wikimedia Commons
+Despliegue: configuración para Vercel incluida; publicación pendiente de autenticación y variable secreta XENO_CANTO_API_KEY.
 
-Framework:
-React + Vite
-
-Servicio:
-Xeno-canto API v3 y Wikimedia Commons (fotografías por especie)
-
-La clave se configura localmente mediante .env. Por seguridad, ese archivo no forma parte de esta entrega. Cada usuario debe usar su propia API key.
+El informe PDF incluye capturas reales de la aplicación. El archivo .env local no se incluye en esta entrega ni debe publicarse. Para despliegue, configurar la API key en las variables de entorno privadas del proyecto Vercel.

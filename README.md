@@ -25,7 +25,11 @@ VITE_XENO_CANTO_API_KEY=SU_API_KEY
 
 Puedes copiar `.env.example` como punto de partida. El archivo `.env` está excluido de Git; no lo compartas ni lo incluyas en una entrega pública. Aunque la variable tiene el prefijo `VITE_` solicitado en la actividad, el código cliente no la lee: solo la configuración del servidor Vite la usa. Mantén la clave local y no publiques el archivo `.env`.
 
-La clave se lee en la configuración local de Vite y la petición pasa por `/api/xeno-canto`; la aplicación no la envía directamente desde el navegador. La consulta combina `cnt:guatemala` y `grp:birds`. El audio se sirve mediante un proxy local que acepta únicamente URLs de descarga de Xeno-canto. Las fotos se buscan en Wikimedia Commons por nombre de especie y solo se muestran con atribución y licencia. `npm run dev` y `npm run preview` habilitan estos proxies. Para alojar `dist/` en un servidor estático se necesita un proxy equivalente en ese servidor.
+La clave se lee desde el servidor y la aplicación no la envía directamente desde el navegador. La consulta combina `cnt:guatemala` y `grp:birds`. El audio se sirve mediante una ruta de servidor que acepta únicamente URLs de descarga de Xeno-canto. Las fotos se buscan en Wikimedia Commons por nombre de especie y se muestran con atribución cuando hay una coincidencia. `npm run dev` y `npm run preview` habilitan proxies locales de Vite; en Vercel las rutas `/api/*` usan funciones Node.js.
+
+## Publicación en Vercel
+
+El proyecto incluye `vercel.json` y las funciones de servidor en `api/`. Importa el repositorio en Vercel y configura `XENO_CANTO_API_KEY` en **Settings → Environment Variables** para Production (y Preview si corresponde). No uses el prefijo `VITE_` para la variable de producción. Después de guardarla, crea un nuevo deployment. Consulta los pasos en [entrega/GUIA_EJECUCION.md](entrega/GUIA_EJECUCION.md).
 
 ## Instalación y ejecución
 

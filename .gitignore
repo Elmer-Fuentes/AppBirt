@@ -2,6 +2,7 @@
 dist/
 .env
 .env.local
+.vercel/
 .vscode/
 *.log
 .DS_Store
