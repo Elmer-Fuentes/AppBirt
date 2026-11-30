@@ -11,6 +11,8 @@
 
 AppBird es una aplicación web orientada a móviles que consulta grabaciones de aves registradas en Guatemala mediante Xeno-canto. Presenta datos de cada registro, busca una fotografía coincidente por nombre de especie en Wikimedia Commons y permite escuchar el audio cuando está disponible. Las fotos muestran autor, licencia y enlace a su ficha original; si no hay coincidencia precisa, no se inventa una imagen.
 
+La app incluye un botón flotante para instalar AppBird en el teléfono. En Android y navegadores de escritorio abre la instalación nativa cuando el navegador la habilita; en iPhone presenta los pasos para agregarla desde Safari. Un service worker almacena el shell de la aplicación para que abra sin conexión; consultar registros y reproducir audios requiere Internet.
+
 ## Tecnologías
 
 React, Vite, JavaScript, CSS, Fetch API y Xeno-canto API v3.

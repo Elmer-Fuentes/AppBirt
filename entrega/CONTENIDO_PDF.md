@@ -25,6 +25,10 @@ Las rutas del servidor consultan Xeno-canto, transmiten audio con soporte para s
 
 La cuadrícula cambia según el espacio disponible: una columna en teléfonos, dos en tabletas, tres en escritorio y cuatro en pantallas extra anchas. Las capturas adjuntas se tomaron de la aplicación en ejecución y documentan las vistas móvil, tableta, escritorio, listado y audio. Se incluyen las capturas existentes en `capturas/`; cada una representa el estado real observado en el momento de su toma.
 
+## Instalación en el móvil
+
+AppBird incluye un manifiesto web, iconos para dispositivos y un service worker que guarda el shell de la aplicación. El botón flotante solicita la instalación nativa cuando el navegador ofrece esa opción. En iPhone muestra los pasos para agregarla a la pantalla de inicio desde Safari. El shell puede abrirse sin conexión; consultar nuevas grabaciones y cargar recursos externos necesita Internet.
+
 ## Verificación
 
 - `npm run build`: completó correctamente después de los cambios de diseño.
@@ -48,4 +52,5 @@ AppBird reúne registros de aves de Guatemala en una interfaz React adaptable, c
 - Vite: https://vite.dev/
 - Vercel, configuración del proyecto: https://vercel.com/docs/project-configuration/vercel-json
 - Vercel, variables de entorno: https://vercel.com/docs/environment-variables
+- MDN, aplicaciones web progresivas instalables: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable
 - Material de clase, Introducción al desarrollo de aplicaciones móviles, Universidad Galileo.

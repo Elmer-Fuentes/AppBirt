@@ -155,10 +155,17 @@ text_page('2. API, privacidad y publicación', [
 
 text_page('3. Diseño adaptable y verificación', [
     ('Responsive', 'La cuadrícula dispone una columna en móvil, dos en tableta, tres en escritorio y hasta cuatro en pantallas extra anchas. El contenedor amplía su ancho en pantallas grandes y conserva márgenes fluidos en dispositivos pequeños.'),
+    ('Instalación como app', 'AppBird incluye manifiesto, iconos y un service worker que conserva el shell de la aplicación. El botón flotante solicita la instalación en navegadores compatibles y explica cómo agregarla desde Safari en iPhone. La consulta de registros y el audio siguen necesitando Internet.'),
     ('Compilación', 'La compilación de producción se ejecutó con npm run build y finalizó correctamente tras los cambios de diseño.'),
     ('Comprobaciones previas registradas', 'El historial de preparación documenta una consulta real a Xeno-canto que respondió HTTP 200 con registros, navegación en anchos de 320, 375, 390, 768 y 1024 píxeles sin desbordamiento horizontal, y carga de metadatos de audio. Estas comprobaciones corresponden al estado anterior a la incorporación de las funciones Vercel.'),
     ('Pendiente de comprobar', 'No se certifica reproducción audible en este informe. Tampoco se presenta el despliegue en Vercel como completado; las funciones nuevas deben probarse en producción después de configurar la variable secreta.'),
     ('Reflexión y conclusión', 'La actividad permitió practicar consumo de API REST, lectura de JSON, separación entre servicios y componentes, manejo de credenciales y diseño móvil. AppBird integra datos de aves y audio en una interfaz adaptable; requiere conexión a Internet, una clave válida de Xeno-canto y disponibilidad de servicios externos.'),
+])
+
+text_page('4. Referencias', [
+    ('Servicios y documentación', 'Xeno-canto API: https://xeno-canto.org/explore/api. Wikimedia Commons API: https://commons.wikimedia.org/wiki/API:Main_page. Vercel: https://vercel.com/docs/project-configuration/vercel-json y https://vercel.com/docs/environment-variables.'),
+    ('Tecnologías y PWA', 'React: https://react.dev/. Vite: https://vite.dev/. MDN, aplicaciones web progresivas instalables: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable.'),
+    ('Material académico', 'Material del curso Introducción al desarrollo de aplicaciones móviles, Universidad Galileo.'),
 ])
 
 screens = [

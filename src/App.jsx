@@ -3,6 +3,7 @@ import Header from './components/Header.jsx';
 import Home from './pages/Home.jsx';
 import Birds from './pages/Birds.jsx';
 import { getBirdsFromGuatemala } from './services/birdsService.js';
+import PwaInstallButton from './components/PwaInstallButton.jsx';
 
 export default function App() {
   const [view, setView] = useState('home');
@@ -33,6 +34,7 @@ export default function App() {
       <Header onHome={goHome} isHome={view === 'home'} />
       {view === 'home' ? <Home onLoad={loadBirds} /> : <Birds status={status} error={error} recordings={recordings} visibleCount={visibleCount} onRetry={loadBirds} onShowMore={() => setVisibleCount((count) => count + 10)} />}
       <footer className="site-footer"><span>AppBird</span><span>Registros sonoros · Xeno-canto</span></footer>
+      <PwaInstallButton />
     </div>
   );
 }

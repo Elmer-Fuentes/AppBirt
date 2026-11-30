@@ -27,6 +27,8 @@ El proyecto incluye `vercel.json` y funciones Node.js bajo `api/` para las rutas
 
 La API key se configura directamente en el panel seguro de Vercel; no se añade a archivos del proyecto ni a Git. El despliegue requiere autenticar Vercel y otorgar acceso al repositorio.
 
+La app es instalable en navegadores compatibles. En Android/Chrome o escritorio, usa el botón flotante **Instalar app** y confirma el diálogo. En iPhone/iPad, abre el sitio con Safari, toca **Compartir → Agregar a pantalla de inicio → Agregar**. El shell de la app queda disponible al abrirla sin conexión; las consultas, fotos externas y audios necesitan Internet.
+
 ## Contenido de la entrega
 
 - `entrega/INFORME_APPBIRD_25001787.pdf`: informe con capturas reales.
